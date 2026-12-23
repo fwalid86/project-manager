@@ -1,0 +1,6 @@
+{
+  "name": "Karsa",
+  "description": "Dashboard manajemen operasional lengkap dengan sistem autentikasi, manajemen pengguna berbasis peran (RBAC), halaman akun & profil, serta persistensi SQLite.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
