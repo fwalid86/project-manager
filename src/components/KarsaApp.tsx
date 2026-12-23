@@ -51,6 +51,7 @@ const SECTION_LABELS: Record<AppSection, string> = {
 
 export function KarsaApp() {
   const [booting, setBooting] = useState(true);
+  const [bootError, setBootError] = useState<string | null>(null);
   const [initialized, setInitialized] = useState(false);
   const [user, setUser] = useState<AuthUser | null>(null);
   const [section, setSection] = useState<AppSection>('dashboard');
@@ -70,19 +71,25 @@ export function KarsaApp() {
   }, []);
 
   const refreshAuthStatus = useCallback(async () => {
+    setBootError(null);
     try {
       const res = await apiRequest<{
         initialized: boolean;
         authenticated: boolean;
         user: AuthUser | null;
-      }>('/api/auth/status');
+      }>('/api/auth/status', { timeoutMs: 12_000 });
       setInitialized(res.initialized);
       setUser(res.user);
       if (res.user) {
         applyThemeClass(res.user.theme);
       }
-    } catch {
+    } catch (err) {
       setUser(null);
+      setBootError(
+        err instanceof Error
+          ? err.message
+          : 'Gagal terhubung ke server. Periksa koneksi lalu coba lagi.',
+      );
     } finally {
       setBooting(false);
     }
@@ -148,6 +155,43 @@ export function KarsaApp() {
         <Text fontSize="sm" fontWeight="medium">
           Menyiapkan ruang kerja...
         </Text>
+      </Flex>
+    );
+  }
+
+  if (bootError && !user) {
+    return (
+      <Flex
+        minH="100vh"
+        direction="column"
+        align="center"
+        justify="center"
+        bg="bg.canvas"
+        color="fg.default"
+        px="6"
+        gap="4"
+        textAlign="center"
+      >
+        <Text fontSize="md" fontWeight="semibold">
+          Tidak dapat memuat ruang kerja
+        </Text>
+        <Text fontSize="sm" color="fg.muted" maxW="md">
+          {bootError}
+        </Text>
+        <Button
+          type="button"
+          size="sm"
+          bg="action.primary"
+          color="action.primaryFg"
+          _hover={{ bg: 'action.primaryHover' }}
+          borderRadius="lg"
+          onClick={() => {
+            setBooting(true);
+            void refreshAuthStatus();
+          }}
+        >
+          Coba Lagi
+        </Button>
       </Flex>
     );
   }

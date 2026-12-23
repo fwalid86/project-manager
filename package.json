@@ -12,6 +12,9 @@
     "test": "tsx --test src/lib/validation.test.ts src/lib/rbac.test.ts src/lib/workspace.test.ts"
   },
   "dependencies": {
+    "@chakra-ui/react": "^3.38.0",
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
     "@google/genai": "^2.4.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/vite": "^4.3.3",

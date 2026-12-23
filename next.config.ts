@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
   },
   agentRules: false,
   devIndicators: false,
-  allowedDevOrigins: ['*.run.app', 'localhost', '127.0.0.1'],
+  allowedDevOrigins: ['**.run.app', 'localhost', '127.0.0.1'],
   async rewrites() {
     return [
       {
